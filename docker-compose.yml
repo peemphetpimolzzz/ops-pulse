@@ -1,0 +1,14 @@
+services:
+  ops-pulse:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - OPSPULSE_DB_PATH=/data/opspulse.db
+      - OPSPULSE_SESSION_SECRET=${OPSPULSE_SESSION_SECRET:-change-me-in-production}
+      - OPSPULSE_IP_SALT=${OPSPULSE_IP_SALT:-change-me-in-production}
+    volumes:
+      - opspulse-data:/data
+
+volumes:
+  opspulse-data:
